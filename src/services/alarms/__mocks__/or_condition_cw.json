@@ -1,0 +1,97 @@
+{
+  "name": "Test-OR",
+  "description": "Testing 'OR' condition",
+  "disabled": false,
+  "evaluation_periods": 0,
+  "interval_seconds": 60,
+  "tags": [],
+  "alarm_params": [
+    {
+      "stat": "Sum",
+      "type": "query",
+      "metric": "Invocations",
+      "nodeId": "A",
+      "region": "ap-south-1",
+      "filters": [],
+      "namespace": "AWS/Lambda",
+      "dimensions": [],
+      "time_range": { "from": 10800, "to": 0 },
+      "datasourceId": "acc_tblvv9isgMhG",
+      "interval": "1h"
+    },
+    {
+      "stat": "Sum",
+      "type": "query",
+      "metric": "Duration",
+      "nodeId": "C",
+      "region": "ap-south-1",
+      "filters": [],
+      "namespace": "AWS/Lambda",
+      "dimensions": [],
+      "time_range": { "from": 10800, "to": 0 },
+      "datasourceId": "acc_tblvv9isgMhG",
+      "interval": "1h"
+    },
+    {
+      "stat": "Sum",
+      "type": "query",
+      "metric": "ConcurrentExecutions",
+      "nodeId": "D",
+      "region": "ap-south-1",
+      "filters": [],
+      "namespace": "AWS/Lambda",
+      "dimensions": [],
+      "time_range": { "from": 10800, "to": 0 },
+      "datasourceId": "acc_tblvv9isgMhG",
+      "interval": "1h"
+    },
+    {
+      "stat": "Sum",
+      "type": "query",
+      "metric": "IteratorAge",
+      "nodeId": "E",
+      "region": "ap-south-1",
+      "filters": [],
+      "namespace": "AWS/Lambda",
+      "dimensions": [],
+      "time_range": { "from": 10800, "to": 0 },
+      "datasourceId": "acc_tblvv9isgMhG",
+      "interval": "1h"
+    },
+    {
+      "type": "expression",
+      "hidden": false,
+      "nodeId": "F",
+      "conditions": [
+        {
+          "query": "A",
+          "reducer": "sum",
+          "evaluator": { "type": "gt", "params": [10] }
+        },
+        {
+          "query": "C",
+          "reducer": "sum",
+          "operator": "or",
+          "evaluator": { "type": "gt", "params": [100] }
+        },
+        {
+          "query": "D",
+          "reducer": "sum",
+          "operator": "or",
+          "evaluator": { "type": "gt", "params": [10] }
+        },
+        {
+          "query": "E",
+          "reducer": "sum",
+          "operator": "or",
+          "evaluator": { "type": "gt", "params": [0] }
+        }
+      ],
+      "expressionType": "condition_expression"
+    }
+  ],
+  "alarm_condition": "F",
+  "eval_error_state": "Alerting",
+  "no_data_state": "NoData",
+  "workspace_id": "ws_Fa371fFkW2Y1"
+}

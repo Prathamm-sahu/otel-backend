@@ -1,0 +1,76 @@
+{
+  "name": "Condition expression test",
+  "description": "Condition expression with multiple queries and expressions",
+  "evaluation_periods": 120,
+  "interval_seconds": 30,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    }
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 86400,
+        "to": 0
+      },
+      "dimensions": {
+        "ApiName": ["kloudmate-api-dev"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/ApiGateway",
+      "metric": "4XXError",
+      "stat": "Sum",
+      "period": 21600
+    },
+    {
+      "nodeId": "B",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 172800,
+        "to": 86400
+      },
+      "dimensions": {
+        "ApiName": ["kloudmate-api-dev"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/ApiGateway",
+      "metric": "4XXError",
+      "stat": "Sum",
+      "period": 21600
+    },
+    {
+      "type": "expression",
+      "nodeId": "C",
+      "expressionType": "condition_expression",
+      "conditions": [
+        {
+          "query": "A",
+          "reducer": "max",
+          "evaluator": {
+            "type": "gt",
+            "params": [3]
+          }
+        },
+        {
+          "query": "A",
+          "operator": "and",
+          "reducer": "max",
+          "evaluator": {
+            "type": "gt",
+            "params": [5]
+          }
+        }
+      ]
+    }
+  ],
+  "alarm_condition": "C",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}

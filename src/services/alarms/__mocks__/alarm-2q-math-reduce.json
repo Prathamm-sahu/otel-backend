@@ -1,0 +1,69 @@
+{
+  "name": "Alarm with Math n reducer",
+  "description": "Alarm with 2 queries and math reducer",
+  "evaluation_periods": 120,
+  "interval_seconds": 30,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    }
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 900,
+        "to": 0
+      },
+      "dimensions": {
+        "FunctionName": ["kloudmate-api-dev-lambda-logs-kinesis-consumer"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/Lambda",
+      "metric": "Invocations",
+      "stat": "Sum"
+    },
+    {
+      "nodeId": "B",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 900,
+        "to": 0
+      },
+      "dimensions": {
+        "FunctionName": ["kloudmate-api-dev-lambda-logs-kinesis-consumer"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/Lambda",
+      "metric": "ConcurrentExecutions",
+      "stat": "Sum"
+    },
+    {
+      "type": "expression",
+      "nodeId": "C",
+      "expressionType": "math",
+      "expression": "($B/$A) * 100"
+    },
+    {
+      "type": "expression",
+      "nodeId": "D",
+      "expressionType": "reducer",
+      "reducer": "mean",
+      "query": "C"
+    },
+    {
+      "type": "expression",
+      "nodeId": "E",
+      "expressionType": "math",
+      "expression": "$D > 1"
+    }
+  ],
+  "alarm_condition": "E",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}

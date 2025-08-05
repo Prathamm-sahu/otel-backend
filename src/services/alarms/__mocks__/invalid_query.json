@@ -1,0 +1,38 @@
+{
+  "name": "test alarm 1",
+  "description": "Alarm with math expression - single dependency",
+  "evaluation_periods": 120,
+  "interval_seconds": 30,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    },
+    {
+      "name": "tag2",
+      "value": "value2"
+    }
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 600,
+        "to": 0
+      },
+      "dimensions": {
+        "FunctionName": ["*"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/Lambda",
+      "metric": "Invocations",
+      "period": 60
+    }
+  ],
+  "alarm_condition": "B",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}

@@ -1,0 +1,42 @@
+{
+  "name": "No data test",
+  "description": "Alarm state and preview alarm not same test",
+  "disabled": false,
+  "evaluation_periods": 0,
+  "interval_seconds": 60,
+  "tags": [],
+  "alarm_params": [
+    {
+      "stat": "Sum",
+      "type": "query",
+      "metric": "Invocations",
+      "nodeId": "A",
+      "region": "ap-south-1",
+      "filters": [],
+      "namespace": "AWS/Lambda",
+      "dimensions": {
+        "FunctionName": ["kloudmate-api-dev-cloudwatch-logs-kinesis-consumer"]
+      },
+      "time_range": { "to": 0, "from": 900 },
+      "datasourceId": "acc_tblvv9isgMhG"
+    },
+    {
+      "type": "expression",
+      "query": "A",
+      "nodeId": "B",
+      "reducer": "mean",
+      "conditions": [
+        {
+          "query": "A",
+          "reducer": "sum",
+          "evaluator": { "type": "gt", "params": [10] }
+        }
+      ],
+      "expressionType": "condition_expression"
+    }
+  ],
+  "alarm_condition": "B",
+  "eval_error_state": "Alerting",
+  "no_data_state": "NoData",
+  "workspace_id": "ws_Fa371fFkW2Y1"
+}

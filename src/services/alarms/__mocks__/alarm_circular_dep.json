@@ -1,0 +1,76 @@
+{
+  "name": "test alarm 2",
+  "description": "Alarm with a single condition",
+  "evaluation_periods": 120,
+  "interval_seconds": 30,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    },
+    {
+      "name": "tag2",
+      "value": "value2"
+    }
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 600,
+        "to": 0
+      },
+      "dimensions": {
+        "FunctionName": ["*"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/Lambda",
+      "metric": "Invocations",
+      "period": 60,
+      "stat": "Sum"
+    },
+    {
+      "nodeId": "B",
+      "type": "expression",
+      "expressionType": "reducer",
+      "reducer": "max",
+      "query": "A"
+    },
+    {
+      "type": "expression",
+      "nodeId": "C",
+      "expressionType": "reducer",
+      "reducer": "min",
+      "query": "E"
+    },
+    {
+      "type": "expression",
+      "nodeId": "D",
+      "expressionType": "math",
+      "expression": "($B * 100) / $E"
+    },
+    {
+      "type": "expression",
+      "nodeId": "E",
+      "expressionType": "condition_expression",
+      "conditions": [
+        {
+          "query": "D",
+          "reducer": "last",
+          "evaluator": {
+            "type": "gt",
+            "params": [
+              50
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "alarm_condition": "C",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}

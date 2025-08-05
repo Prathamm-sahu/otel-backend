@@ -1,0 +1,46 @@
+{
+  "name": "test alarm 1",
+  "description": "Alarm with a single condition",
+  "evaluation_periods": 120,
+  "interval_seconds": 3600,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    },
+    {
+      "name": "tag2",
+      "value": "value2"
+    }
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "kloudmate",
+      "time_range": {
+        "from": 86400,
+        "to": 0
+      },
+      "dimensions": {
+        "lambdaName": ["kloudmate-api-dev-hasura-cron-triggers"]
+      },
+      "region": "ap-south-1",
+      "namespace": "KM/Lambda",
+      "metric": "memory_used",
+      "stat": "Sum",
+      "period": 3600
+    },
+    {
+      "type": "expression",
+      "nodeId": "C",
+      "expressionType": "reducer",
+      "reducer": "max",
+      "query": "A"
+    }
+  ],
+  "alarm_condition": "C",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}

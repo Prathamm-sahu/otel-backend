@@ -1,0 +1,38 @@
+{
+  "name": "@km/common",
+  "version": "1.0.0",
+  "description": "> TODO: description",
+  "author": "",
+  "homepage": "#readme",
+  "license": "ISC",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "directories": {
+    "lib": "lib",
+    "test": "__tests__"
+  },
+  "files": [
+    "lib"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com"
+  },
+  "scripts": {
+    "build": "tsc --build --force",
+    "clean": "rm -rf dist",
+    "test": "node ./__tests__/common.test.js"
+  },
+  "bugs": {
+    "url": "https://github.com/"
+  },
+  "dependencies": {
+    "@clickhouse/client": "^1.10.1",
+    "dotenv": "^16.3.1",
+    "graphql": "^16.7.1",
+    "graphql-request": "^6.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.1.6"
+  }
+}

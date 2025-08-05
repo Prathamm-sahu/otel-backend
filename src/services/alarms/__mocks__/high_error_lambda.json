@@ -1,0 +1,70 @@
+{
+  "name": "Lambda error rate is high",
+  "description": "5% of the requests to the Lambda function in last hour has resulted in an error response.",
+  "evaluation_periods": 120,
+  "interval_seconds": 30,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    }
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 3600,
+        "to": 0
+      },
+      "dimensions": {
+        "FunctionName": ["*"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/Lambda",
+      "metric": "Invocations",
+      "stat": "Sum"
+    },
+    {
+      "nodeId": "B",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 3600,
+        "to": 0
+      },
+      "dimensions": {
+        "FunctionName": ["*"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/Lambda",
+      "metric": "Errors",
+      "stat": "Sum"
+    },
+    {
+      "type": "expression",
+      "nodeId": "C",
+      "expressionType": "reducer",
+      "reducer": "sum",
+      "query": "A"
+    },
+    {
+      "type": "expression",
+      "nodeId": "D",
+      "expressionType": "reducer",
+      "reducer": "sum",
+      "query": "B"
+    },
+    {
+      "type": "expression",
+      "nodeId": "E",
+      "expressionType": "math",
+      "expression": "$D / $C >= 0.05"
+    }
+  ],
+  "alarm_condition": "E",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}

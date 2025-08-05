@@ -1,0 +1,70 @@
+{
+  "name": "Api gw high error rate from previous day",
+  "description": "Api gw high error rate from previous day",
+  "evaluation_periods": 120,
+  "interval_seconds": 30,
+  "tags": [
+    {
+      "name": "tag1",
+      "value": "value1"
+    },
+  ],
+  "alarm_params": [
+    {
+      "nodeId": "A",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 86400,
+        "to": 0
+      },
+      "dimensions": {
+        "ApiName": ["kloudmate-api-dev"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/ApiGateway",
+      "metric": "4XXError",
+      "stat": "Average"
+    },
+    {
+      "nodeId": "B",
+      "type": "query",
+      "source": "cloudwatch",
+      "time_range": {
+        "from": 172800,
+        "to": 86400
+      },
+      "dimensions": {
+        "ApiName": ["kloudmate-api-dev"]
+      },
+      "region": "ap-south-1",
+      "namespace": "AWS/ApiGateway",
+      "metric": "4XXError",
+      "stat": "Average"
+    },
+    {
+      "type": "expression",
+      "nodeId": "C",
+      "expressionType": "reducer",
+      "reducer": "avg",
+      "query": "A"
+    },
+    {
+      "type": "expression",
+      "nodeId": "D",
+      "expressionType": "reducer",
+      "reducer": "avg",
+      "query": "B"
+    },
+    {
+      "type": "expression",
+      "nodeId": "E",
+      "expressionType": "math",
+      "expression": "($C-$D) / $D >= 0.05"
+    }
+  ],
+  "alarm_condition": "E",
+  "no_data_state": "ALARM",
+  "eval_error_state": "ALARM",
+  "account_id": "acc_ncjAmVGbufGg"
+}
